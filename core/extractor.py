@@ -45,7 +45,7 @@ SECTION_HEADER_PATTERNS: Dict[str, str] = {
 
 # Regexes
 EMAIL_RE = re.compile(r"[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}")
-PHONE_RE = re.compile(r"(?<!\d)(\+?\d{1,3}[\s\-.]?)?(\(?\d{3,5}\)?[\s\-.]?)\d{3,5}[\s\-.]?\d{3,5}(?!\d)")
+PHONE_RE = re.compile(r"(?<!\d)(\+?\d{1,3}[\s\-.]?)?(\(?\d{3,5}\)?[\s\-.]?)\d{3,5}(?:[\s\-.]?\d{3,5})?(?!\d)")
 LINKEDIN_RE = re.compile(r"(https?://)?(www\.)?linkedin\.com/(in|pub)/[a-zA-Z0-9_\-]+/?", re.IGNORECASE)
 GITHUB_RE = re.compile(r"(https?://)?(www\.)?github\.com/[a-zA-Z0-9_\-]+/?", re.IGNORECASE)
 URL_RE = re.compile(r"(https?://[^\s,)>]+|www\.[^\s,)>]+)", re.IGNORECASE)

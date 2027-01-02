@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Resume Checker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="6" y="4" width="40" height="52" rx="7" fill="#4f46e5"/>
+        <rect x="14" y="16" width="24" height="4" rx="2" fill="#e0e7ff"/>
+        <rect x="14" y="25" width="20" height="4" rx="2" fill="#c7d2fe"/>
+        <rect x="14" y="34" width="16" height="4" rx="2" fill="#c7d2fe"/>
+        <circle cx="46" cy="46" r="13" fill="#10b981" stroke="#ffffff" stroke-width="3"/>
+        <path d="M40.5 46l4 4 8-8.5" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="brand-title">Resume Checker</div>
+        <div class="brand-sub">v1.1.0 Android</div>
+      </div>
+    </div>
+    <span class="offline-pill">Offline</span>
+  </header>
+
+  <main class="container">
+    <!-- SCAN TAB -->
+    <section id="view-scan">
+      <div class="card">
+        <div class="upload-zone">
+          <div class="upload-title">Upload or Scan Your Resume</div>
+          <div class="upload-hint">PDF (text or scanned), DOCX, DOC, RTF, ODT, PPTX, TXT, MD, HTML, CSV, JSON, XML, PNG, JPG</div>
+          <div class="btn-row">
+            <button id="btn-pick-file" class="btn btn-primary" type="button">Choose File</button>
+            <button id="btn-scan-camera" class="btn btn-outline" type="button">Scan Photo</button>
+          </div>
+          <input id="browser-file-input" type="file" class="hidden"
+            accept=".pdf,.docx,.doc,.rtf,.odt,.pptx,.txt,.md,.html,.htm,.csv,.tsv,.json,.xml,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff" />
+          <div id="file-chip" class="file-chip hidden"></div>
+        </div>
+        <div style="margin-top:10px;">
+          <button id="btn-sample" class="btn btn-secondary btn-full" type="button">Load Sample Student Resume</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Mode</h3>
+        <div class="segmented" role="group">
+          <button type="button" class="seg-btn active" data-mode="auto">Auto</button>
+          <button type="button" class="seg-btn" data-mode="student">Student / Fresher</button>
+          <button type="button" class="seg-btn" data-mode="experienced">Experienced</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3 class="card-title" style="margin:0;">Job Description (optional)</h3>
+          <button id="btn-pick-jd" class="btn btn-outline" style="flex:0;min-width:auto;padding:6px 10px;font-size:12px;" type="button">Attach JD</button>
+          <input id="browser-jd-input" type="file" class="hidden" accept=".pdf,.docx,.txt,.md,.html,.rtf" />
+        </div>
+        <textarea id="jd-input" placeholder="Paste a job description to see match score and missing skills..."></textarea>
+      </div>
+
+      <div id="scan-status" class="status-banner hidden"></div>
+      <div id="scan-loader" class="loader hidden">Analyzing resume locally...</div>
+
+      <button id="btn-analyze" class="btn btn-primary btn-full" type="button" disabled>Analyze Resume</button>
+    </section>
+
+    <!-- RESULTS TAB -->
+    <section id="view-results" class="hidden">
+      <div id="results-empty" class="card muted" style="text-align:center;">
+        Upload a resume or load the sample on the Scan tab first.
+      </div>
+      <div id="results-content" class="hidden">
+        <div class="card" style="padding:12px 14px;">
+          <div id="res-heading" style="font-weight:800;font-size:16px;"></div>
+          <div id="res-meta" class="muted" style="font-size:12px;margin-top:2px;"></div>
+        </div>
+        <div id="res-warnings"></div>
+        <div id="score-grid" class="score-grid"></div>
+        <div id="tabs-bar" class="tabs-bar"></div>
+        <div id="tab-panel"></div>
+      </div>
+    </section>
+
+    <!-- EXPORT TAB -->
+    <section id="view-export" class="hidden">
+      <div class="card">
+        <h3 class="card-title">Export Report</h3>
+        <p class="muted" style="margin-top:0;">Share or save your resume check results directly from your phone.</p>
+        <div id="export-empty" class="muted">Run a scan first to enable exports.</div>
+        <div id="export-actions" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+          <button id="btn-export-txt" class="btn btn-primary btn-full" type="button">Share / Save TXT Report</button>
+          <button id="btn-export-html" class="btn btn-outline btn-full" type="button">Share / Save HTML Report</button>
+          <button id="btn-export-json" class="btn btn-secondary btn-full" type="button">Share / Save JSON Data</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Privacy</h3>
+        <p class="muted" style="margin:0;">All parsing, OCR, scoring, and job matching happen strictly on this phone. No account, no internet connection, and no server uploads.</p>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Extracted Text Preview</h3>
+        <div id="raw-preview" class="raw-box">No resume analyzed yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-view="scan">Scan</button>
+    <button type="button" class="nav-btn" data-view="results">Results</button>
+    <button type="button" class="nav-btn" data-view="export">Export</button>
+  </nav>
+
+  <script src="skills_data.js"></script>
+  <script src="analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
